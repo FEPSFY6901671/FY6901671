@@ -1,19 +1,34 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
   <head>
-    <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
-    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-    <h2>STUDENT URN: 6901671</h2>
-    <hr>
-    <h2 style="font-family:calibri;"><b>Conference paper:</b></h2>
-    <hr>
-
+    <meta charset="utf-8">
+    <title>Artificial Intelligence in Video Games: The Evolution of Realistic NPC Behaviour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        color: #222222;
+        background-color: #FFFFFF;
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 0 20px;
+        overflow-wrap: anywhere;
+      }
+
+      img, video {
+        max-width: 100%;
+        height: auto;
+      }
+
+      h1, h2, h3, h4 {
+        color: #1d3557;
+      }
+
       table {
-        font-family: arial, sans-serif;
+        font-family: Arial, Helvetica, sans-serif;
         border-collapse: collapse;
-        width: 30%;
       }
 
       td, th {
@@ -23,166 +38,185 @@
       }
 
       tr:nth-child(even) {
-        background-color: #dddddd;
+        background-color: #eeeeee;
       }
-    </style>
 
-    <style>
-      p.ex1 {
-        margin-left: 250px;
+      caption {
+        font-weight: bold;
+        text-align: left;
+        padding: 6px 0;
       }
-    </style>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <style>
-      .mySlides {display:none;}
+      .toc-sub {
+        padding-left: 28px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
     </style>
   </head>
 
-  <body style="background-color:#FFFFFF;margin-left:50px;">
+  <body>
+    <img src="WebBanner2026.png" alt="University of Surrey banner">
 
-    <p class="ex1">
-      <table>
-        <tr>
-          <th><h3>Table of contents</h3></th>
-        </tr>
-        <tr>
-          <td><a href="#Abstract">Abstract</a></td>
-        </tr>
-        <tr>
-          <td><a href="#Introduction">Introduction</a></td>
-        </tr>
-        <tr>
-          <td><a href="#Analysis">Analysis and discussion</a></td>
-        </tr>
-        <tr>
-          <td><a href="#References">References</a></td>
-        </tr>
-      </table>
-    </p>
+    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+    <h2>STUDENT URN: 6901671</h2>
+    <hr>
+
+    <h2>Conference paper: Artificial Intelligence in Video Games: The Evolution of Realistic NPC Behaviour</h2>
+    <hr>
+
+    <table>
+      <tr>
+        <th><h3>Table of contents</h3></th>
+      </tr>
+      <tr><td><a href="#Abstract">Abstract</a></td></tr>
+      <tr><td><a href="#Introduction">Introduction</a></td></tr>
+      <tr><td><a href="#Analysis">Analysis and Discussion</a></td></tr>
+      <tr><td class="toc-sub"><a href="#TraditionalAI">Traditional Game AI</a></td></tr>
+      <tr><td class="toc-sub"><a href="#ModernAI">Modern NPC Decision-Making</a></td></tr>
+      <tr><td class="toc-sub"><a href="#OpenWorld">Modern Open-World Games</a></td></tr>
+      <tr><td class="toc-sub"><a href="#Future">Future Developments and Limitations</a></td></tr>
+      <tr><td><a href="#Conclusion">Conclusion</a></td></tr>
+      <tr><td><a href="#References">References</a></td></tr>
+      <tr><td><a href="#Presentation">Conference Presentation</a></td></tr>
+    </table>
 
     <hr>
     <h3 id="Abstract">Abstract</h3>
-
-    <p class="ex1">
-    <pre>
-This paper presents a novel adaptive active learning strategy. The most accurate classification model from a heterogeneous classifier pool is selected at each learning epoch. Our goal is to achieve greater incremental improvement in accuracy, compared to using a single type of classification model throughout the process. The strategy is evaluated on benchmark data sets.
-We further consider an application to texture classification problems in sonar mosaic imagery and compare it with non-adaptive active learning and traditional machine learning approaches. Our results show that we conclude that...
-</pre>
+    <p>
+      Non-player characters (NPCs) are characters controlled entirely by the computer that react to the world around them through artificial intelligence (AI). The aim of this article is to explain the technological advancements in AI, and how they affect realism, perceived intelligence and the player's overall experience. I will look at traditional AI methods, what they're good at and their limits, their modern advancements such as behaviour trees, and how open-world games such as <i>GTA 6</i> have pushed NPC interactions even further. Video game AI is not to be mistaken for generative AI, and this article will examine the difference between the two and how the two can even work together. This article concludes that generative AI is most likely the next big step in video game development; however, there are still many problems to work out before it gets implemented commercially at a larger scale.
     </p>
 
     <hr>
-    <h3 id="Introduction">Introduction</h3>
-
-    <p class="ex1">
-    <pre id="Introduction_InText">
-Active Learning (Angluin, 1988, Cohn et al., 1994) is a paradigm where a concept is learnt by an intelligent machine through the interaction of an oracle with the machine system, over a sequence of learning epochs. A distinctive component in an active system is the querying strategy, used to sample candidate training instances from a pool and evaluate them for informativeness, i.e., their potential to improve the classification model. Various strategies have been proposed including; Query by Committee (Seung et al., 1992), Monte Carlo estimation (Roy and McCallum, 2001), uncertainty sampling (Lewis and Gale, 1994) and version space reduction (margin sampling) (Tong and Koller, 2001). Irrespective of how the most informative pattern instances are chosen at each epoch they are presented for labeling, to a machine (database) or human oracle that has knowledge of the class labels. After adding the newly labeled instances to the current training set, a revised model is subsequently induced. A goal of this process is to achieve an efficient, incremental advancement of learning at each epoch. The process is continued until some stopping criterion has been met, such as reaching a stage where information from the selected instances is contrary to the model, causing the classifier confidence to drop, as in Vlachos (2008).
-</pre>
-    </p>
+    <div id="Introduction_InText">
+      <h3 id="Introduction">Introduction</h3>
+      <p>
+        Artificial intelligence (AI) in video games has improved significantly over the past few decades. Unlike generative AI, such as ChatGPT, traditional video game AI is designed around a game's specific rules and gameplay mechanics. Game AI is the brain behind non-player characters (NPCs), which are characters controlled by the computer rather than the player. Game AI makes NPCs appear intelligent through coded systems rather than being truly intelligent. Realistic NPC behaviour helps create immersion and makes game worlds more believable. This article explores how AI has improved NPC realism and decision-making, covering traditional AI techniques, modern decision-making systems, open-world games, and future developments and limitations.
+      </p>
+    </div>
 
     <hr>
-    <h3 id="Analysis">Analysis and discussion</h3>
-
     <div id="Analysis_InText">
+      <h3 id="Analysis">Analysis and Discussion</h3>
+
+      <h4 id="TraditionalAI">Traditional Game AI</h4>
       <p>
-        Bridge deck repair durability is the subject of much recent research such as in
-        <a href="https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034">Toshihiko et al (2023)</a>.
-        Table 1: Data on cost and lifespan of bridge repairs
+        Traditional game AI relied mostly on two techniques: finite state machines (FSMs) for decision-making and A* pathfinding for NPC movement <a href="#ref3">(Orkin, 2006)</a>.
+      </p>
+      <p>
+        An FSM gives NPCs several pre-defined states. For example, a security guard might follow this system. It will start by patrolling the area. If it spots the player, it will enter the Chase state. If the player enters its range, it may enter the Attack state. This method keeps everything simple but effective.
+      </p>
+      <p>
+        A* pathfinding calculates the NPC's route towards a destination, such as the player character, while navigating around obstacles. The FSM decides what the NPC should do, while the pathfinding figures out how it gets there.
+      </p>
+      <p>
+        However, as more states are introduced, the connections become increasingly difficult for developers to manage <a href="#ref2">(Iovino et al., 2022)</a>. The predictable patterns also make it easy for players to predict AI behaviour, potentially reducing both realism and player enjoyment.
       </p>
 
+      <h4 id="ModernAI">Modern NPC Decision-Making</h4>
       <p>
-        <pre>
-<table>
-<tr>
-  <th>£ Cost of repairs</th>
-  <th>Lifespan of repairs (years)</th>
-</tr>
-<tr>
-  <td>0.7 m</td>
-  <td>2</td>
-</tr>
-<tr>
-  <td>3.3 m</td>
-  <td>4</td>
-</tr>
-<tr>
-  <td>2.6 m</td>
-  <td>5</td>
-</tr>
-<tr>
-  <td>17.4 m</td>
-  <td>7</td>
-</tr>
-<tr>
-  <td>8.8 m</td>
-  <td>9</td>
-</tr>
-</table>
-        </pre>
+        The next step in AI development was behaviour trees, first developed by game programmers. An early example of this is in <i>Halo 2</i>, and they were adopted by robotics later on. The tree is checked many times per second from top to bottom, picking the highest-priority behaviour (state) whose conditions have been met. For example, if an NPC is being shot at, it may take cover, or if the player is not visible, it may begin patrolling <a href="#ref2">(Iovino et al., 2022)</a>. These different decisions make them seem much more intelligent and help increase immersion and perceived realism for players.
+      </p>
+      <p>
+        Another approach to NPC decision-making is Goal-Oriented Action Planning (GOAP), which was implemented in <i>F.E.A.R.</i> (2005). Developers assign NPCs goals and actions rather than an exact sequence of instructions. For example, an NPC trying to reach the player may run into a blocked door, forcing it to find an alternate route, meaning NPCs must adapt their plans when situations change. Some of this seemingly intelligent AI behaviour is really just the result of clever game design rather than actual intelligence <a href="#ref3">(Orkin, 2006)</a>.
+      </p>
+      <p>
+        Behaviour trees evaluate predefined priorities and conditions; GOAP allows NPCs to create their own sequence of actions.
       </p>
 
-      <p>Formatting some equations using MathML
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <mrow>
-            <msup><mi>x</mi><mn>2</mn></msup>
-            <mo>+</mo>
-            <mn>4</mn>
-            <mo>&InvisibleTimes;</mo>
-            <mi>x</mi>
-            <mo>+</mo>
-            <mn>4</mn>
-            <mo>=</mo>
-            <mn>0</mn>
-          </mrow>
-        </math>
+
+      <h4 id="OpenWorld">Modern Open-World Games</h4>
+      <p>
+        Open-world games present a much greater challenge for developers, as they must create believable behaviour across the entire population of NPCs rather than a handful of enemies in a linear mission. In <i>Red Dead Redemption 2</i> (RDR2, 2018), Rockstar Games improved its AI system to give gang members much better memories, allowing them to respond much more naturally towards the player <a href="#ref4">(Sarwar, cited in Palumbo, 2018)</a>.
+      </p>
+      <p>
+        In RDR2, players can greet, antagonise and interact with different NPCs, and each NPC's reaction depends on the current circumstances and the type of character. For example, if you approach a lawman in a town which you have previously garnered a bad reputation in, they may be suspicious of you and treat you like a criminal. This can also introduce a sense of empathy towards certain NPCs, influencing the way players interact with each NPC.
+      </p>
+      <p>
+        Building on the systems introduced in RDR2, Rockstar Games have taken NPC interactions even further in the recently released <i>GTA 6</i> <a href="#ref6">(Nelson, cited in Wood, 2026)</a>. For example, if the player stands too close to a group of NPCs, they may notice the eavesdropping and may become aggressive or simply move away.
+      </p>
+
+      <h4 id="Future">Future Developments and Limitations</h4>
+      <p>
+        Unlike traditional video game dialogue, which relies on predefined lines, generative AI can be used to produce unique responses based on the situation. This could become the next major step in video game development.
+      </p>
+      <p>
+        <a href="#ref5">Park et al. (2023)</a> created a virtual town containing 25 AI-controlled characters. Each of these characters had their own memories and could plan their daily schedule. One character was given the idea of hosting a party, and the characters independently gave out invitations to attend the party without any interaction being scripted.
+      </p>
+      <p>
+        However, there are reasons this is not necessarily practical. Firstly, if this technology was implemented across every single NPC in <i>GTA 6</i>, for example, the computational cost would be incomprehensible and cost a small fortune. Characters may also hallucinate and invent events that have never happened, and NPCs could also completely contradict the game's story <a href="#ref1">(Gallotta et al., 2024)</a>.
+      </p>
+      <p>
+        However, I believe that replacing traditional and more modern game AI entirely isn't necessarily the best solution; instead, I would prefer to see developers combine the two technologies. For example, this could mean keeping movement, combat and decision-making controlled by behaviour trees, and leaving the generative AI in control of certain dynamic conversations at a limited scale to prevent inconsistencies, personalising interactions and increasing dialogue variety. This could offer greater realism without compromising performance and developer control.
+      </p>
+    </div>
+
+    <hr>
+    <div id="Conclusion_InText">
+      <h3 id="Conclusion">Conclusion</h3>
+      <p>
+        In conclusion, recent advances in video game AI have significantly improved perceived realism and intelligence and provide the player with a much better gaming experience. However, much of this perceived intelligence is the result of meticulously crafted and clever programming, rather than genuine intelligence. While generative AI can present an opportunity to level up this perceived intelligence and realism, it would be too costly to implement at a larger scale and can inherit many problems of current generative AI, such as hallucinations.
       </p>
     </div>
 
     <hr>
     <h3 id="References">References</h3>
 
-    <p>
-    <pre>
-Angluin, D (1988), Queries and concept learning. Machine learning 2, (4), 319-342.
-
-Brinker, K (2003), Incorporating Diversity in Active Learning with Support Vector Machines,
-Proceedings of the Twentieth International Conference on Machine Learning (ICML-2003).
-
-Bruzzone, L, Chi, M and Marconcini, M (2006), A novel transductive SVM for semisupervised classification of remote-sensing images,
-IEEE Transactions on Geoscience and Remote Sensing, 44, (11), 3363.
-
-Bruzzone, L and Persello, C (2009), Active learning for classification of remote sensing images.
-In: Geoscience and Remote Sensing Symposium, 2009 IEEE International, IGARSS 2009, 3.
-
-Campbell, C, Cristianini, N and Smola, A (2000), Query learning with large margin classifiers.
-In: Proc. 17th Internat. Conf. on Machine Learning, Morgan Kaufmann, Stanford, CA, 111-118.
-</pre>
+    <p id="ref1">
+      Gallotta, R., Todd, G., Zammit, M., Earle, S., Liapis, A., Togelius, J. and Yannakakis, G.N. (2024) 'Large language models and games: a survey and roadmap', <i>IEEE Transactions on Games</i>. Available at: <a href="https://doi.org/10.1109/TG.2024.3461510">https://doi.org/10.1109/TG.2024.3461510</a>.
     </p>
 
-    <h3>Conference Presentation: Bridge Deck Repairs</h3>
+    <p id="ref2">
+      Iovino, M., Scukins, E., Styrud, J., Ögren, P. and Smith, C. (2022) 'A survey of behavior trees in robotics and AI', <i>Robotics and Autonomous Systems</i>, 154, 104096. Available at: <a href="https://doi.org/10.1016/j.robot.2022.104096">https://doi.org/10.1016/j.robot.2022.104096</a>.
+    </p>
+
+    <p id="ref3">
+      Orkin, J. (2006) 'Three states and a plan: the A.I. of F.E.A.R.', <i>Game Developers Conference 2006</i>. Available at: <a href="https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf">https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf</a> (Accessed: 10 December 2026).
+    </p>
+
+    <p id="ref4">
+      Palumbo, A. (2018) 'Rockstar explains how the new NPC interaction system in RDR2, a "huge leap forward", came to be', <i>Wccftech</i>, 25 September. Available at: <a href="https://wccftech.com/rockstar-explains-npc-interaction-rdr2/">https://wccftech.com/rockstar-explains-npc-interaction-rdr2/</a> (Accessed: 10 December 2026).
+    </p>
+
+    <p id="ref5">
+      Park, J.S., O'Brien, J.C., Cai, C.J., Morris, M.R., Liang, P. and Bernstein, M.S. (2023) 'Generative agents: interactive simulacra of human behavior', in <i>UIST '23: Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology</i>. New York: Association for Computing Machinery. Available at: <a href="https://doi.org/10.1145/3586183.3606763">https://doi.org/10.1145/3586183.3606763</a>.
+    </p>
+
+    <p id="ref6">
+      Wood, A. (2026) 'Rockstar lead says GTA 6 takes NPC interactions "much further" than Red Dead Redemption 2, and its system is "returning and evolved"', <i>GamesRadar+</i>, 27 August. Available at: <a href="https://www.gamesradar.com/games/grand-theft-auto/rockstar-lead-says-gta-6-takes-npc-interactions-much-further-than-red-dead-redemption-2-and-its-system-is-returning-and-evolved/">https://www.gamesradar.com/games/grand-theft-auto/rockstar-lead-says-gta-6-takes-npc-interactions-much-further-than-red-dead-redemption-2-and-its-system-is-returning-and-evolved/</a> (Accessed: 10 December 2026).
+    </p>
+
+    <hr>
+    <h3 id="Presentation">Conference Presentation: Artificial Intelligence in Video Games: The Evolution of Realistic NPC Behaviour</h3>
     <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
+      Your browser does not support the video tag.
     </video>
 
+    <hr>
     <div id="last-updated">Loading last update time...</div>
-    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+
+    <button onclick="verifyLastUpdatedTime()" style="disp lay: block; margin: 10px auto; padding: 8px 16px;">
       Verify Last Modified Time
     </button>
 
     <p id="totalWordCount"></p>
+
     <hr>
 
     <script>
       async function getLastUpdatedTime() {
         const username = 'FEPSFY6901671';
-        const repo = 'FY6091671';
+        const repo = 'FY6901671';
+
         const url = `https://api.github.com/repos/${username}/${repo}/commits`;
 
         try {
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              'Accept': 'application/vnd.github.v3+json'
+              'Accept': 'application/vnd.github.v3+json',
             }
           });
 
@@ -191,42 +225,37 @@ In: Proc. 17th Internat. Conf. on Machine Learning, Morgan Kaufmann, Stanford, C
           }
 
           const commits = await response.json();
-
           if (commits && commits.length > 0) {
             const lastCommitDate = new Date(commits[0].commit.committer.date);
-            document.getElementById('last-updated').innerText =
-              `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+            document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
           } else {
-            document.getElementById('last-updated').innerText = 'No commits found.';
+            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
           }
         } catch (error) {
-          document.getElementById('last-updated').innerText =
-            'Error fetching update time. Please check the repository details.';
+          console.error('Error fetching the last updated time:', error);
+          document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
         }
       }
 
       async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText += ' Verifying...';
+        document.getElementById('last-updated').innerText = 'Verifying...';
         await getLastUpdatedTime();
-        alert('Last modified time has been successfully verified from GitHub API.');
+        alert("Last modified time has been successfully verified from GitHub API.");
       }
 
       function displayWordCount(sectionId) {
-        const section = document.getElementById(sectionId);
-        if (!section) return 0;
-
-        const text = section.textContent;
+        const text = document.getElementById(sectionId).textContent;
         const wordArray = text.trim().split(/\s+/);
-        return text.trim() ? wordArray.length : 0;
+        const wordCount = wordArray.length;
+        return wordCount;
       }
 
       function displayTotalWordCount() {
-        const introductionCount = displayWordCount('Introduction_InText');
-        const analysisCount = displayWordCount('Analysis_InText');
-        const totalWordCount = introductionCount + analysisCount;
-
-        document.getElementById('totalWordCount').innerText =
-          `Total word count: ${totalWordCount}`;
+        const IntroductionCount = displayWordCount("Introduction_InText");
+        const AnalysisCount = displayWordCount("Analysis_InText");
+        const ConclusionCount = displayWordCount("Conclusion_InText");
+        const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
       }
 
       window.onload = function () {
@@ -234,6 +263,5 @@ In: Proc. 17th Internat. Conf. on Machine Learning, Morgan Kaufmann, Stanford, C
         displayTotalWordCount();
       };
     </script>
-
   </body>
 </html>
